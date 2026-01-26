@@ -8,216 +8,137 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Reinis Cimurs</title>
 
+  <!-- GOOGLE FONT -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
   <style>
+    :root {
+      --primary: #2563eb;
+      --secondary: #14b8a6;
+      --accent: #8b5cf6;
+      --bg-soft: #f8fafc;
+      --text-main: #1f2937;
+      --text-muted: #6b7280;
+    }
+
     /* RESET / BASE STYLES */
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
-      font-family: Arial, sans-serif;
-      line-height: 1.5;
-      color: #333;
-      overflow-x: hidden;
-      background: #f9f9f9; /* Light body background */
+      font-family: 'Inter', Arial, sans-serif;
+      color: var(--text-main);
+      background: linear-gradient(180deg, #f1f5f9, #ffffff);
+      line-height: 1.65;
     }
+    a { color: var(--primary); text-decoration: none; font-weight: 500; }
+    a:hover { text-decoration: underline; }
 
-    /* FADE-IN UP ANIMATION */
+    /* FADE-IN ANIMATION */
     @keyframes fadeInUp {
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      to { opacity: 1; transform: translateY(0); }
     }
 
-    /* SIMPLE HEADER */
+    /* HEADER */
     header {
-      background: #fff;
       text-align: center;
-      padding: 2rem 1rem;
-      box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+      padding: 4rem 1rem 3rem;
+      background:
+        radial-gradient(circle at top left, rgba(37,99,235,0.15), transparent 50%),
+        radial-gradient(circle at top right, rgba(20,184,166,0.15), transparent 50%);
     }
-    header h1 {
-      /* Larger font and dark green color */
-      font-size: 4rem;
-      margin-bottom: 0.5rem;
-      color: #000000;
-    }
-    header p {
-      font-size: 1.25rem;
-      margin-top: 0.5rem;
-      color: #2E7D32;
-    }
+    header h1 { font-size: clamp(3rem, 6vw, 4rem); font-weight: 700; }
+    header p { margin-top: 1rem; font-size: 1.25rem; color: var(--text-muted); }
 
     /* NAVIGATION */
     nav {
-      background: #fff;
-      width: 80%;
-      max-width: 900px;
-      margin: 1.5rem auto 2rem;
-      border-radius: 8px;
-      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+      max-width: 1100px; margin: 2rem auto;
+      background: #fff; border-radius: 10px; box-shadow: 0 6px 18px rgba(0,0,0,0.08);
     }
-    nav ul {
-      display: flex;
-      justify-content: center;
-      list-style: none;
-      flex-wrap: wrap;
-    }
-    nav li {
-      margin: 0.5rem 1rem;
-    }
+    nav ul { display: flex; justify-content: center; flex-wrap: wrap; list-style: none; }
+    nav li { margin: 0.5rem 1rem; }
     nav a {
-      display: block;
-      padding: 0.75rem 1rem;
-      text-decoration: none;
-      color: #333;
-      transition: color 0.3s ease;
+      display: block; padding: 0.6rem 1rem; border-radius: 8px;
+      transition: background 0.3s ease;
     }
-    /* Accent color for nav hover: dark green */
-    nav a:hover {
-      color: #2E7D32;
-    }
+    nav a:hover { background: rgba(37,99,235,0.1); }
 
-    /* SECTION BASE */
+    /* SECTIONS */
     section {
-      width: 90%;
       max-width: 1100px;
-      margin: 2rem auto;
-      background: #fff;
-      border-radius: 8px;
-      padding: 2rem;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
-      opacity: 0;           /* For fade-in start */
+      margin: 3rem auto;
+      padding: 2.5rem;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.07);
+      opacity: 0;
       transform: translateY(15px);
       animation: fadeInUp 0.6s ease forwards;
       margin-bottom: 3rem;
     }
-    /* Section titles in dark green */
     section h2 {
-      margin-top: 0;
-      margin-bottom: 1.5rem;
-      font-size: 1.75rem;
-      color: #2E7D32;
+      font-size: 1.9rem; margin-bottom: 1.5rem;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
-    /* ABOUT SECTION (2-COLUMN LAYOUT) */
-    #about {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .about-text {
-      flex: 1 1 350px;
-      margin-right: 2rem;
-    }
-    .about-text p {
-      margin-bottom: 1rem;
-    }
+    /* ABOUT */
+    #about { display: flex; flex-wrap: wrap; align-items: center; gap: 2rem; }
+    .about-text { flex: 1 1 350px; }
+    .about-text p { margin-bottom: 1rem; }
     .profile-image {
-      flex: 0 0 200px;
-      width: 200px;
-      height: 200px;
-      border-radius: 50%;
-      object-fit: cover;
-      margin: 0 auto;
-      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-    }
+  flex: 0 0 200px;
+  width: 200px;
+  height: 200px;
+  border-radius: 28px;
+  object-fit: cover;
+  box-shadow: 0 18px 40px rgba(0,0,0,0.25);
+  margin: 0 auto;
+}
 
+
+.media-frame {
+  width: 100%;
+  height: 300px; /* same as your iframes */
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  background: #fff;
+}
+
+.media-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
     /* SOCIAL LINKS */
-    .social-links {
-      margin-top: 1rem;
-    }
     .social-links a {
-      display: inline-block;
-      margin: 0.5rem 1rem 0.5rem 0;
-      text-decoration: none;
-      color: #333;
-      border: 1px solid #2E7D32;
-      padding: 0.5rem 1rem;
-      border-radius: 4px;
-      transition: background 0.3s ease, color 0.3s ease;
+      display: inline-block; margin: 0.5rem 1rem 0.5rem 0;
+      padding: 0.5rem 1rem; border-radius: 999px; border: 1px solid var(--primary);
+      transition: background 0.3s, color 0.3s;
     }
-    .social-links a:hover {
-      background: #2E7D32;
-      color: #fff;
-    }
+    .social-links a:hover { background: var(--primary); color: #fff; }
 
-    /* PROJECTS SECTION */
-    .project-list {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-      display: grid;
-      grid-template-columns: 1fr;
-      grid-gap: 1.5rem;
-    }
+    /* PROJECTS & PUBLICATIONS LIST */
+    .project-list { list-style: none; display: grid; grid-template-columns: 1fr; gap: 1.5rem; padding: 0; }
     .project-list li {
-      background: #fff;
-      border-radius: 6px;
-      padding: 1rem;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
-      transition: transform 0.2s, box-shadow 0.2s;
+      padding: 1.5rem; border-radius: 18px; background: var(--bg-soft);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      position: relative; overflow: hidden;
     }
-    .project-list li:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 6px 12px rgba(0,0,0,0.08);
-    }
-    .project-list li strong {
-      display: inline-block;
-      margin-bottom: 0.5rem;
-      color: #333;
-      font-size: 1.1rem;
-    }
-    /* 2-col for wider screens */
-    @media (min-width: 768px) {
-      .project-list {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
+    .project-list li:hover { transform: translateY(-6px); box-shadow: 0 22px 50px rgba(0,0,0,0.18); }
+    .project-list li strong { display: block; margin-bottom: 0.5rem; font-size: 1.15rem; }
 
-    /* FOOTER (simple) */
-    footer {
-      background: #fff;
-      text-align: center;
-      padding: 2rem 1rem;
-      box-shadow: 0 -4px 6px rgba(0,0,0,0.05);
-      margin-top: 2rem;
-    }
-    footer .container {
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-    footer h2 {
-      font-size: 1.5rem;
-      margin-bottom: 0.5rem;
-      color: #2E7D32;
-    }
-    footer p {
-      margin: 0.5rem 0;
-      color: #666;
-    }
+    iframe { width: 100%; height: 300px; border-radius: 14px; margin: 1rem 0; }
 
-    /* CONTACT SECTION */
-    #contact {
-      background: #fff;
-      border-radius: 8px;
-      padding: 1rem;
-      display: inline-block;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
-    }
-    #contact p {
-      margin-bottom: 0.5rem;
-    }
+    @media (min-width: 768px) { .project-list { grid-template-columns: 1fr 1fr; } }
 
-    /* COPYRIGHT */
-    .copyright {
-      margin-top: 1rem;
-      font-size: 0.85rem;
-      color: #666;
-    }
+    /* FOOTER */
+    footer { text-align: center; padding: 3rem 1rem; color: var(--text-muted); }
+    footer h2 { margin-bottom: 0.5rem; }
+    footer p { margin-top: 0.4rem; }
+    .copyright { font-size: 0.85rem; margin-top: 1rem; }
   </style>
 </head>
 <body>
@@ -225,9 +146,10 @@
   <!-- HEADER -->
   <header>
     <h1>Reinis Cimurs</h1>
+    <p>Machine learning research engineer exploring autonomous systems 🤖✈️</p>
   </header>
 
-  <!-- NAVIGATION -->
+  <!-- NAV -->
   <nav>
     <ul>
       <li><a href="#about">About Me</a></li>
@@ -235,11 +157,10 @@
       <li><a href="#publications">Publications</a></li>
       <li><a href="#patents">Patents</a></li>
       <li><a href="#contact">Contact</a></li>
-
     </ul>
   </nav>
 
-  <!-- ABOUT SECTION -->
+  <!-- ABOUT -->
   <section id="about">
     <div class="about-text">
       <h2>About Me</h2>
@@ -258,137 +179,151 @@
         My primary programming language is Python, but I also use C and Matlab when needed. I’m comfortable
         building deep learning models with TensorFlow and PyTorch.
       </p>
-      <!-- SOCIAL LINKS -->
       <div class="social-links">
         <a href="https://scholar.google.com/citations?user=E-qjCCsAAAAJ&hl=en&oi=ao" target="_blank">Google Scholar</a>
         <a href="https://www.linkedin.com/in/reinis-cimurs/" target="_blank">LinkedIn</a>
-        <a href="cv/Reinis_Cimurs_Resume.pdf" target="_blank" style="color: #2E7D32; font-weight: bold; text-decoration: none; border: 1px solid #2E7D32; padding: 0.5rem 1rem; border-radius: 4px; display: inline-block; margin-top: 1rem;">Download CV</a>
+        <a href="https://github.com/reiniscimurs" target="_blank">GitHub</a>
+        <a href="cv/Reinis_Cimurs_Resume.pdf" target="_blank">Download CV</a>
       </div>
     </div>
-
-
-    <img src="images/picture.jpg" alt="Profile Picture" class="profile-image" />
+    <img src="images/pic.jpeg" alt="Profile Picture" class="profile-image" />
   </section>
 
-  <!-- PROJECTS SECTION -->
+  <!-- PROJECTS -->
   <section id="projects">
     <h2>Projects</h2>
     <ul class="project-list">
       <li>
-        <strong>Goal Driven Autonomous Exploration</strong><br>
-        A goal-driven autonomous exploration system that combines reactive and planned
-        robot navigation in unknown environments.
-        <br><br>
-        <iframe
-          width="100%"
-          height="300"
-          src="https://www.youtube.com/embed/MhuhsSdzZFk?si=vCeF-HjV7sNwm1ZV"
-          title="YouTube video player"
-          frameborder="0"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          referrerpolicy="strict-origin-when-cross-origin"
-          allowfullscreen>
-        </iframe>
-        <br>
+        <strong>Goal Driven Autonomous Exploration</strong>
+        A goal-driven autonomous exploration system combining reactive and planned navigation.
+        <iframe src="https://www.youtube.com/embed/MhuhsSdzZFk" allowfullscreen></iframe>
         <a href="https://github.com/reiniscimurs/GDAE" target="_blank">[GitHub Repo]</a>
       </li>
       <li>
-        <strong>DRL-robot-navigation</strong><br>
-        Deep Reinforcement Learning for mobile robot navigation in ROS Gazebo using
-        Twin Delayed Deep Deterministic Policy Gradient.
-        <br><br>
-        <iframe
-          width="100%"
-          height="300"
-          src="https://www.youtube.com/embed/nNWoabjKxIA?si=CPEohEHN3kui4xD8"
-          title="YouTube video player"
-          frameborder="0"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          referrerpolicy="strict-origin-when-cross-origin"
-          allowfullscreen>
-        </iframe>
-        <br>
+        <strong>DRL-robot-navigation</strong>
+        Deep RL for mobile robot navigation in ROS Gazebo using TD3.
+        <iframe src="https://www.youtube.com/embed/nNWoabjKxIA" allowfullscreen></iframe>
         <a href="https://github.com/reiniscimurs/DRL-robot-navigation" target="_blank">[GitHub Repo]</a>
       </li>
       <li>
-        <strong>DRL-robot-navigation-IR-SIM</strong><br>
-        Deep Reinforcement Learning for mobile robot navigation in IR-SIM simulation using
-        DRL algorithms (SAC, TD3, PPO, DDPG, RNN).
-        <br><br>
-        <iframe width="100%" height="300" src="https://www.youtube.com/embed/SGl7sil_dpo?si=YZOoN4A-m-HpgbFy" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-        <br>
+        <strong>DRL-robot-navigation-IR-SIM</strong>
+        DRL navigation in IR-SIM using SAC, TD3, PPO, DDPG, RNN, MARL and other methods.
+        <iframe src="https://www.youtube.com/embed/SGl7sil_dpo" allowfullscreen></iframe>
         <a href="https://github.com/reiniscimurs/DRL-robot-navigation-IR-SIM" target="_blank">[GitHub Repo]</a>
       </li>
       <li>
-        <strong>Curvature Constrained Path Smoothing with Bezier Curves</strong><br>
-        Python methods for creating and optimizing quadratic and cubic Bezier curves
-        with path smoothing.
+        <strong>Bezier Curve Path Smoothing</strong>
+        Python methods for optimizing quadratic and cubic Bezier curves with curvature constraint.
+        <br><br>
+
+        <div class="media-frame">
+          <img
+            src="images/smooth_path.png"
+            alt="Bezier curve path smoothing visualization"
+          />
+        </div>
+
         <br>
         <a href="https://github.com/reiniscimurs/Bezier-Curve" target="_blank">[GitHub Repo]</a>
       </li>
     </ul>
   </section>
 
-  <!-- PUBLICATIONS SECTION -->
+  <!-- PUBLICATIONS -->
   <section id="publications">
     <h2>Select Publications</h2>
     <ul class="project-list">
       <li>
-        <strong>Goal-Driven Autonomous Exploration Through Deep Reinforcement Learning</strong>
-        – An autonomous navigation system for goal-driven exploration of unknown environments.
+        <strong>Goal-Driven Autonomous Exploration Through Deep Reinforcement LearningL</strong>
+        ICRA 2021
+        <br>
+        <div class="media-frame">
+          <img
+            src="images/goal-driven.png"
+            alt="Goal-Driven Autonomous Exploration Pipeline"
+          />
+        </div>
         <br>
         <a href="https://ieeexplore.ieee.org/abstract/document/9645287" target="_blank">[Paper Link]</a>
       </li>
       <li>
-        <strong>Analyzing Closed-loop Training Techniques for Realistic Traffic Agent Models
-        in Autonomous Highway Driving Simulations</strong>
-        – Analysis of training methods for realistic agent modeling.
+        <strong>Analyzing Closed-loop Training Techniques for Traffic Agent Models</strong>
+        ICCV 2025 WDFM-AD (Workshop)
         <br>
-        <a href="https://arxiv.org/abs/2410.15987" target="_blank">[Paper Link]</a>
+        <div class="media-frame">
+          <img
+            src="images/analyzing.png"
+            alt="Analyzing Closed-loop Training Techniques Full policy"
+          />
+        </div>
+        <br>
+        <a href="https://openaccess.thecvf.com/content/ICCV2025W/WDFM-AD/papers/Bitzer_Analyzing_Closed-loop_Training_Techniques_for_Realistic_Traffic_Agent_Models_in_ICCVW_2025_paper.pdf" target="_blank">[Paper Link]</a>
       </li>
       <li>
-        <strong>Goal-oriented Obstacle Avoidance with Deep Reinforcement Learning
-        in Continuous Action Space</strong>
-        – Using deep RL from depth camera inputs for goal-oriented navigation.
+        <strong>Goal-Oriented Obstacle Avoidance with Deep Reinforcement Learning in Continuous Action Space</strong>
+        Electronics 2020
+        <br>
+        <div class="media-frame">
+          <img
+            src="images/continuous.png"
+            alt="Policy architecture"
+          />
+        </div>
         <br>
         <a href="https://www.mdpi.com/2079-9292/9/3/411" target="_blank">[Paper Link]</a>
       </li>
       <li>
         <strong>Time-optimized 3D Path Smoothing with Kinematic Constraints</strong>
-        – Generation of a kinematically constrained 3D trajectory from a path planner.
+        IJCAS 2020
+        <br>
+        <div class="media-frame">
+          <img
+            src="images/BezGeneration.jpg"
+            alt="Curvature constraint"
+          />
+        </div>
         <br>
         <a href="https://link.springer.com/article/10.1007/s12555-019-0420-x" target="_blank">[Paper Link]</a>
       </li>
       <li>
-        <strong>Bezier Curve-based Smoothing for Path Planner with Curvature Constraint</strong>
-        – A path smoothing method for two-dimensional path planners with curvature constraints.
+        <strong>Bezier Curve-Based Smoothing for Path Planner with Curvature Constraint</strong>
+        IRC 2017
+        <br>
+        <div class="media-frame">
+          <img
+            src="images/bezier.png"
+            alt="Curvature constraint"
+          />
+        </div>
         <br>
         <a href="https://ieeexplore.ieee.org/abstract/document/7926545" target="_blank">[Paper Link]</a>
       </li>
       <li>
-        <strong>Information-based heuristics for learned goal-driven exploration and mapping</strong>
-        – Heuristics method for environment exploration accounting for DRL constraints.
+        <strong>Information-Based Heuristics for Learned Goal-Driven Exploration and Mapping</strong>
+        UR 2021
+        <br>
+        <div class="media-frame">
+          <img
+            src="images/idle.png"
+            alt="Final heuristic"
+          />
+        </div>
         <br>
         <a href="https://ieeexplore.ieee.org/abstract/document/9494668" target="_blank">[Paper Link]</a>
       </li>
     </ul>
   </section>
 
-
-  <!-- PATENTS SECTION -->
+  <!-- PATENTS -->
   <section id="patents">
     <h2>Patents</h2>
     <ul class="project-list">
       <li>
         <strong>Method for Evaluating a Traffic Scene with Several Road Users</strong>
-        – US20240346922A1: A method for evaluating a traffic scene with several road users.
-        <br>
         <a href="https://patentimages.storage.googleapis.com/2d/1c/63/8457d8e137b5dd/US20240346922A1.pdf" target="_blank">[Patents Link]</a>
       </li>
       <li>
-        <strong>Method for training a machine learning model</strong>
-        – DE102023203277A1: A method for training a machine learning model for training data containing a plurality of training data elements.
-        <br>
+        <strong>Method for Training a Machine Learning Model</strong>
         <a href="https://patentimages.storage.googleapis.com/b7/bb/89/e025a322d6ba3c/DE102023203277A1.pdf" target="_blank">[Patents Link]</a>
       </li>
     </ul>
@@ -396,22 +331,15 @@
 
   <!-- FOOTER -->
   <footer>
-    <div class="container">
-      <section id="contact">
-        <h2>Contact</h2>
-        <p>
-          Feel free to reach out:
-          <br>
-          <strong>Email:</strong> ireinisi@gmail.com
-        </p>
-      </section>
-      <div class="copyright">
-        &copy; <span id="year"></span> Reinis Cimurs. All rights reserved.
-      </div>
+    <section id="contact">
+      <h2>Contact</h2>
+      <p>Email: <strong>ireinisi@gmail.com</strong></p>
+    </section>
+    <div class="copyright">
+      &copy; <span id="year"></span> Reinis Cimurs. All rights reserved.
     </div>
   </footer>
 
-  <!-- AUTO-UPDATE COPYRIGHT YEAR -->
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
   </script>
